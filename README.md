@@ -36,7 +36,7 @@ convert('리설주', { dueum: false });         // 어두 두음법칙 끄기(�
 빌드도 번들러도 필요 없이 jsDelivr로 바로:
 
 ```html
-<script src="https://cdn.jsdelivr.net/gh/<github-user>/kp-to-ko@v0.1.0/dist/index.umd.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/july0785/kp-to-ko@v0.1.0/dist/index.umd.js"></script>
 <script>
   const convert = KpToKo.createConverter();
   document.body.textContent = convert('《콤퓨터》로 봉사기에 접속');
