@@ -46,9 +46,16 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   mkdirSync(new URL('../src/', import.meta.url), { recursive: true });
   mkdirSync(new URL('../data/', import.meta.url), { recursive: true });
 
+  const _notice = {
+    ko: '사전에 한하여 무단 재배포 및 재사용 금지',
+    en: 'This dictionary only: unauthorized redistribution and reuse are prohibited.',
+    ja: '本辞書に限り、無断での再配布および再使用を禁じます。',
+    zh: '仅限本词典：禁止擅自再分发与再使用。',
+  };
+
   writeFileSync(
     new URL('../src/dictionary.json', import.meta.url),
-    JSON.stringify({ words, endings }, null, 0)
+    JSON.stringify({ _notice, words, endings }, null, 0)
   );
 
   const conflictKeys = Object.keys(conflicts).sort();

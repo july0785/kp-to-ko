@@ -71,4 +71,13 @@ npm run build:dict   # → src/dictionary.json, data/conflicts.md 재생성
 
 ## 라이선스
 
-MIT
+- **코드**: [LGPL-3.0-or-later](LICENSE) (GPL-3.0 전문은 [`GPL-3.0.txt`](GPL-3.0.txt)).
+- **사전 데이터** (`src/dictionary.json`, `vendor/cheongryu-dictionary.js`): 코드와 **별도**. **사전에 한하여 무단 재배포 및 재사용 금지** / This dictionary only: unauthorized redistribution and reuse are prohibited / 本辞書に限り、無断での再配布および再使用を禁じます / 仅限本词典：禁止擅自再分发与再使用。
+
+### Kiwi 라이선스에 대하여
+
+띄여쓰기 옵션이 쓰는 [Kiwi](https://github.com/bab2min/Kiwi)(`kiwi-nlp`)는 **LGPL-2.1-or-later**입니다. 이 프로젝트와 충돌하지 않습니다:
+
+- `kiwi-nlp`는 **선택적(optional) 별도 패키지**로 동적 import만 하며, 소스를 복사·정적링크하지 않습니다(LGPL의 라이브러리 사용 조건 충족 — 사용자가 Kiwi를 교체 가능).
+- 게다가 이 프로젝트 코드도 LGPL(-3.0)이라 약카피레프트끼리 호환됩니다. LGPL은 GPL과 달리 의존하는 쪽 코드를 강제로 같은 라이선스로 만들지 않습니다.
+- Kiwi를 쓸 경우 배포물에 Kiwi가 LGPL임을 고지하면 됩니다.

@@ -23,7 +23,7 @@
     "nlp",
     "converter"
   ],
-  "license": "MIT",
+  "license": "LGPL-3.0-or-later",
   "optionalDependencies": {
     "kiwi-nlp": "^0.23.0"
   }
