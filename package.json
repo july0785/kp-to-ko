@@ -8,12 +8,21 @@
     ".": "./src/index.js",
     "./dictionary.json": "./src/dictionary.json"
   },
-  "files": ["src", "README.md"],
+  "files": [
+    "src",
+    "README.md"
+  ],
   "scripts": {
     "build:dict": "node scripts/build-dict.mjs",
     "test": "node --test"
   },
-  "keywords": ["korean", "north-korea", "munhwaeo", "nlp", "converter"],
+  "keywords": [
+    "korean",
+    "north-korea",
+    "munhwaeo",
+    "nlp",
+    "converter"
+  ],
   "license": "MIT",
   "optionalDependencies": {
     "kiwi-nlp": "^0.23.0"
