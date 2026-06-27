@@ -3,18 +3,32 @@
   "version": "0.1.0",
   "description": "Convert DPRK-style Korean (문화어) text back to standard Korean.",
   "type": "module",
-  "main": "src/index.js",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "unpkg": "./dist/index.umd.js",
+  "jsdelivr": "./dist/index.umd.js",
+  "sideEffects": false,
   "exports": {
-    ".": "./src/index.js",
-    "./dictionary.json": "./src/dictionary.json"
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./kiwi": {
+      "types": "./dist/kiwi.d.ts",
+      "import": "./dist/kiwi.js",
+      "require": "./dist/kiwi.cjs"
+    }
   },
   "files": [
-    "src",
-    "README.md"
+    "dist"
   ],
   "scripts": {
     "build:dict": "node scripts/build-dict.mjs",
-    "test": "node --test"
+    "build": "npm run build:dict && tsup",
+    "test": "npm run build && node --test",
+    "prepublishOnly": "npm run build"
   },
   "keywords": [
     "korean",
@@ -24,7 +38,18 @@
     "converter"
   ],
   "license": "LGPL-3.0-or-later",
-  "optionalDependencies": {
+  "peerDependencies": {
     "kiwi-nlp": "^0.23.0"
+  },
+  "peerDependenciesMeta": {
+    "kiwi-nlp": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^26.0.1",
+    "kiwi-nlp": "^0.23.0",
+    "tsup": "^8.5.1",
+    "typescript": "^6.0.3"
   }
 }

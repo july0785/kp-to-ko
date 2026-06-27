@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { restorePunctuation, restoreEndings, restoreDueum } from '../src/rules.js';
+import { restorePunctuation, restoreEndings, restoreDueum } from '../dist/index.js';
 
 test('restores DPRK quotation marks to standard', () => {
   assert.equal(restorePunctuation('그는 《안녕》이라 말했다'), '그는 "안녕"이라 말했다');
@@ -34,7 +34,9 @@ test('restoreDueum: mid-word ㄹ is preserved (실력 stays)', () => {
   assert.equal(restoreDueum('전기료'), '전기료');
 });
 
-test('restoreDueum: applies after spaces/punctuation (word boundary)', () => {
+test('restoreDueum: applies after spaces/start only (not after punctuation)', () => {
   assert.equal(restoreDueum('높은 리상을 가지고'), '높은 이상을 가지고');
-  assert.equal(restoreDueum('《로동》'), '《노동》');
+  assert.equal(restoreDueum('위대한 로동'), '위대한 노동');
+  // 따옴표/문장부호 뒤는 어두로 보지 않음 → 유지 (조사 오변환 방지)
+  assert.equal(restoreDueum('《로동》'), '《로동》');
 });
